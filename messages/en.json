@@ -197,6 +197,7 @@
     "actionFailed": "Something went wrong. Please try again."
   },
   "NotFound": {
+    "eyebrow": "Fragment not found",
     "code": "404",
     "heading": "Page not found",
     "body": "The page you're after doesn't exist — or it moved.",

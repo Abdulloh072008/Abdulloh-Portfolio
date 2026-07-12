@@ -10,9 +10,13 @@ import { Link } from "@/i18n/navigation";
  */
 export default async function NotFound() {
   const t = await getTranslations("NotFound");
+  const code = t("code");
   return (
     <main className="statepage">
-      <div className="stateglyph disp">{t("code")}</div>
+      <span className="stateeyebrow">{t("eyebrow")}</span>
+      <div className="stateglyph disp" data-glyph={code} aria-hidden="true">
+        {code}
+      </div>
       <h1>{t("heading")}</h1>
       <p>{t("body")}</p>
       <div className="stateactions">

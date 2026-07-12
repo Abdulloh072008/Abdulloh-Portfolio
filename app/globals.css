@@ -1326,7 +1326,19 @@ section.pad {
 .statepage > * {
   position: relative;
 }
+.stateeyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-indigo);
+  padding: 7px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-indigo) 8%, transparent);
+}
 .stateglyph {
+  position: relative;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(96px, 22vw, 240px);
@@ -1336,11 +1348,56 @@ section.pad {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 24px 80px color-mix(in srgb, var(--color-indigo) 30%, transparent));
+  animation: glyphfloat 7s ease-in-out infinite;
+}
+/* Chromatic "Interface Fragment" split — two offset copies that drift apart,
+   echoing the assemble/disassemble motif. Killed by the reduced-motion block. */
+.stateglyph::before,
+.stateglyph::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.stateglyph::before {
+  background: linear-gradient(135deg, var(--color-indigo), transparent);
+  animation: glyphshiftx 4.5s ease-in-out infinite;
+}
+.stateglyph::after {
+  background: linear-gradient(135deg, transparent, var(--color-rose));
+  animation: glyphshifty 4.5s ease-in-out infinite;
+}
+@keyframes glyphfloat {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes glyphshiftx {
+  50% {
+    transform: translate(-6px, 3px);
+  }
+}
+@keyframes glyphshifty {
+  50% {
+    transform: translate(6px, -3px);
+  }
 }
 .stateglyph.err {
   background: linear-gradient(135deg, var(--color-amber), var(--color-rose));
   -webkit-background-clip: text;
   background-clip: text;
+  filter: drop-shadow(0 24px 80px color-mix(in srgb, var(--color-amber) 26%, transparent));
+}
+.stateglyph.err::before {
+  background: linear-gradient(135deg, var(--color-amber), transparent);
+}
+.stateglyph.err::after {
+  background: linear-gradient(135deg, transparent, var(--color-rose));
 }
 .statepage h1 {
   font-family: var(--font-display);
