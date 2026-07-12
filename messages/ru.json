@@ -1,0 +1,218 @@
+{
+  "Common": {
+    "loading": "Загрузка…",
+    "retry": "Повторить",
+    "close": "Закрыть",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "backHome": "На главную",
+    "brand": "Абдулло Хомидов"
+  },
+  "Nav": {
+    "home": "Главная",
+    "about": "Обо мне",
+    "journey": "Путь",
+    "projects": "Проекты",
+    "contact": "Контакты",
+    "languageLabel": "Язык"
+  },
+  "Hero": {
+    "eyebrow": "ФРОНТЕНД-РАЗРАБОТЧИК",
+    "headline": "Каждый сайт начинается одинаково — он должен выглядеть правильно.",
+    "accentIndex": "8",
+    "subheadline": "Изучаю Next.js в SoftClub в Таджикистане. Девять месяцев в разработке — и продолжаю учиться, проект за проектом.",
+    "ctaProjects": "Смотреть проекты",
+    "ctaContact": "Связаться",
+    "scroll": "ВНИЗ"
+  },
+  "Skills": {
+    "items": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind",
+      "Three.js",
+      "Zod",
+      "Prisma",
+      "PostgreSQL",
+      "shadcn/ui",
+      "Git"
+    ]
+  },
+  "About": {
+    "eyebrow": "ОБО МНЕ",
+    "heading": "Кто я",
+    "body1": "Меня зовут Абдулло Хомидов, сейчас я изучаю Next.js в SoftClub в Таджикистане. Мне нравится создавать сайты — но больше всего меня волнует то, как выглядит интерфейс, каждый раз, когда я что-то создаю.",
+    "body2": "Девять месяцев назад я начал с C++, HTML, CSS и Git, затем перешёл к JavaScript, Tailwind и работе с API. После этого изучил React — хуки, управление состоянием и shadcn/ui. Сейчас я изучаю Next.js и начинаю работать с Prisma.",
+    "stats": [
+      { "value": "9", "label": "МЕСЯЦЕВ ОБУЧЕНИЯ" },
+      { "value": "3+", "label": "ГОТОВЫХ ПРОЕКТА" },
+      { "value": "EN / RU", "label": "ЯЗЫКИ" }
+    ]
+  },
+  "Journey": {
+    "eyebrow": "ПОСЛЕДНИЕ 9 МЕСЯЦЕВ",
+    "heading": "Чему я научился",
+    "lede": "Девять месяцев, пять этапов — в том порядке, в котором я их проходил.",
+    "portraitAlt": "SoftClub Academy",
+    "portraitCaption": "Где я учусь фронтенду — Душанбе, Таджикистан.",
+    "portraitCaptionAccent": "SoftClub Academy",
+    "initials": "AH",
+    "nowLabel": "СЕЙЧАС ИЗУЧАЮ",
+    "nowBody": "Сейчас: Next.js и Prisma — создаю этот самый сайт, пока их изучаю.",
+    "nowTags": ["Next.js", "Prisma", "PostgreSQL"],
+    "steps": [
+      {
+        "month": "МЕСЯЦЫ 1–3",
+        "heading": "Основы",
+        "body": "Базовые вещи, с которых я начал — как устроен веб.",
+        "tags": ["C++", "HTML", "CSS", "Git"]
+      },
+      {
+        "month": "МЕСЯЦЫ 4–5",
+        "heading": "Первая динамика",
+        "body": "Страницы, которые действительно что-то делают.",
+        "tags": ["JavaScript", "Tailwind", "APIs"]
+      },
+      {
+        "month": "МЕСЯЦЫ 6–7",
+        "heading": "React",
+        "body": "Научился мыслить компонентами.",
+        "tags": ["React", "Hooks"]
+      },
+      {
+        "month": "МЕСЯЦ 8",
+        "heading": "Управление состоянием",
+        "body": "Большим приложениям нужна настоящая структура.",
+        "tags": ["State management", "shadcn/ui"]
+      },
+      {
+        "month": "МЕСЯЦ 9",
+        "heading": "Full stack по-настоящему",
+        "body": "Next.js и первые шаги с Prisma.",
+        "tags": ["Next.js", "Prisma"]
+      }
+    ]
+  },
+  "Projects": {
+    "eyebrow": "ИЗБРАННЫЕ РАБОТЫ",
+    "heading": "Проекты",
+    "add": "Добавить проект",
+    "edit": "Изменить",
+    "delete": "Удалить",
+    "empty": "Пока нет проектов — загляните позже.",
+    "viewLive": "Демо",
+    "viewRepo": "Код",
+    "viewProject": "Открыть проект →",
+    "liveSite": "Живой сайт ↗",
+    "github": "GitHub ↗",
+    "noLinks": "Ссылки пока не добавлены.",
+    "close": "Закрыть",
+    "back": "← К проектам",
+    "status": {
+      "FINISHED": "Завершён",
+      "IN_PROGRESS": "В работе",
+      "HALF_DONE": "Наполовину готов"
+    }
+  },
+  "Contact": {
+    "eyebrow": "КОНТАКТЫ",
+    "heading": "Давайте что-нибудь создадим.",
+    "lede": "Открыт для фронтенд-вакансий и фриланса. Напишите сообщение — я отвечу.",
+    "links": [
+      { "label": "Email", "value": "you@email.com" },
+      { "label": "GitHub", "value": "@username" },
+      { "label": "Telegram", "value": "@username" },
+      { "label": "LinkedIn", "value": "/in/username" }
+    ],
+    "nameLabel": "Имя",
+    "namePlaceholder": "Ваше имя",
+    "emailLabel": "Эл. почта",
+    "emailPlaceholder": "you@example.com",
+    "messageLabel": "Сообщение",
+    "messagePlaceholder": "Что вы создаёте?",
+    "submit": "Отправить",
+    "sending": "Отправка…",
+    "success": "Спасибо — ваше сообщение отправлено.",
+    "error": "Что-то пошло не так. Попробуйте ещё раз.",
+    "rateLimited": "Слишком много сообщений. Подождите немного и попробуйте снова."
+  },
+  "Footer": {
+    "copyright": "© {year} Абдулло Хомидов",
+    "stack": "Next.js · Three.js · Prisma · PostgreSQL"
+  },
+  "Admin": {
+    "eyebrow": "ТОЛЬКО ВЛАДЕЛЕЦ",
+    "heading": "Вход",
+    "lede": "Введите пароль владельца, чтобы управлять проектами.",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Введите пароль владельца",
+    "signIn": "Войти",
+    "signingIn": "Вход…",
+    "signOut": "Выйти",
+    "wrongPassword": "Неверный пароль.",
+    "error": "Что-то пошло не так. Попробуйте ещё раз.",
+    "signedInHeading": "Вы вошли",
+    "signedInBody": "Элементы управления владельца теперь видны по всему сайту. Добавляйте, редактируйте и удаляйте проекты прямо на главной странице.",
+    "backToSite": "Вернуться на сайт"
+  },
+  "ProjectDialog": {
+    "addTrigger": "+ Добавить проект",
+    "ownerBadge": "🔒 ВЛАДЕЛЕЦ",
+    "ownerOnly": "🔒 ТОЛЬКО ВЛАДЕЛЕЦ",
+    "addTitle": "Добавить проект",
+    "editTitle": "Изменить проект",
+    "note": "Проверяется той же Zod-схемой, что и API.",
+    "titleLabel": "Название",
+    "titlePlaceholder": "Приложение погоды",
+    "statusLabel": "Статус",
+    "descriptionLabel": "Краткое описание",
+    "descriptionPlaceholder": "Что делает проект и какую задачу решает.",
+    "longDescLabel": "Полное описание",
+    "longDescHint": "показывается в детальном виде",
+    "longDescPlaceholder": "Ваш подход, сложные моменты, чему научились.",
+    "techStackLabel": "Стек технологий",
+    "techStackHint": "через запятую",
+    "techStackPlaceholder": "Next.js, Tailwind, Prisma",
+    "liveUrlLabel": "Ссылка на демо",
+    "liveUrlPlaceholder": "https://myapp.vercel.app",
+    "repoUrlLabel": "Ссылка на репозиторий",
+    "repoUrlPlaceholder": "https://github.com/you/repo",
+    "orderLabel": "Порядок",
+    "addSubmit": "Добавить проект",
+    "editSubmit": "Сохранить изменения",
+    "saving": "Сохранение…",
+    "cancel": "Отмена",
+    "fixFields": "Исправьте выделенные поля",
+    "deleteConfirmTitle": "Удалить этот проект?",
+    "deleteConfirmBody": "«{title}» будет удалён навсегда. Это действие необратимо.",
+    "deleteAction": "Удалить",
+    "deleting": "Удаление…",
+    "keepIt": "Оставить"
+  },
+  "Toasts": {
+    "projectAdded": "Проект добавлен",
+    "projectUpdated": "Проект обновлён",
+    "projectDeleted": "Проект удалён",
+    "actionFailed": "Что-то пошло не так. Попробуйте ещё раз."
+  },
+  "NotFound": {
+    "code": "404",
+    "heading": "Страница не найдена",
+    "body": "Страницы, которую вы ищете, не существует — или она была перемещена.",
+    "home": "На главную"
+  },
+  "Error": {
+    "heading": "На нашей стороне что-то сломалось.",
+    "body": "Произошла непредвиденная ошибка. Можно повторить попытку.",
+    "retry": "Повторить"
+  },
+  "Validation": {
+    "titleShort": "Название слишком короткое",
+    "sentence": "Добавьте хотя бы одно предложение",
+    "techStack": "Добавьте хотя бы одну технологию",
+    "url": "Введите корректный URL",
+    "nameShort": "Имя слишком короткое",
+    "email": "Введите корректный адрес эл. почты"
+  }
+}

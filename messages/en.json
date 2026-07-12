@@ -1,0 +1,218 @@
+{
+  "Common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "backHome": "Back to home",
+    "brand": "Abdulloh Homidov"
+  },
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "journey": "Journey",
+    "projects": "Projects",
+    "contact": "Contact",
+    "languageLabel": "Language"
+  },
+  "Hero": {
+    "eyebrow": "FRONTEND DEVELOPER",
+    "headline": "Every site starts the same way: it has to look right.",
+    "accentIndex": "10",
+    "subheadline": "Currently studying Next.js at SoftClub in Tajikistan. Nine months in, and still learning — one project at a time.",
+    "ctaProjects": "View projects",
+    "ctaContact": "Get in touch",
+    "scroll": "SCROLL"
+  },
+  "Skills": {
+    "items": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind",
+      "Three.js",
+      "Zod",
+      "Prisma",
+      "PostgreSQL",
+      "shadcn/ui",
+      "Git"
+    ]
+  },
+  "About": {
+    "eyebrow": "ABOUT",
+    "heading": "Who I am",
+    "body1": "I'm Abdulloh Homidov, currently studying Next.js at SoftClub in Tajikistan. I enjoy building websites — what I actually care about is how the front end looks, every single time I build something.",
+    "body2": "I started nine months ago with C++, HTML, CSS, and Git, then moved into JavaScript, Tailwind, and working with APIs. From there I learned React — hooks, state management, and shadcn/ui. Right now I'm learning Next.js and starting to work with Prisma.",
+    "stats": [
+      { "value": "9", "label": "MONTHS LEARNING" },
+      { "value": "3+", "label": "PROJECTS BUILT" },
+      { "value": "EN / RU", "label": "LANGUAGES" }
+    ]
+  },
+  "Journey": {
+    "eyebrow": "THE LAST 9 MONTHS",
+    "heading": "What I've learned",
+    "lede": "Nine months, five phases — in the order I actually learned them.",
+    "portraitAlt": "SoftClub Academy",
+    "portraitCaption": "Where I'm learning frontend — Dushanbe, Tajikistan.",
+    "portraitCaptionAccent": "SoftClub Academy",
+    "initials": "AH",
+    "nowLabel": "CURRENTLY LEARNING",
+    "nowBody": "Right now: Next.js and Prisma — building this exact site while I learn them.",
+    "nowTags": ["Next.js", "Prisma", "PostgreSQL"],
+    "steps": [
+      {
+        "month": "MONTHS 1–3",
+        "heading": "Foundations",
+        "body": "The basics I started with — how the web actually works.",
+        "tags": ["C++", "HTML", "CSS", "Git"]
+      },
+      {
+        "month": "MONTHS 4–5",
+        "heading": "Going dynamic",
+        "body": "Made pages that actually do something.",
+        "tags": ["JavaScript", "Tailwind", "APIs"]
+      },
+      {
+        "month": "MONTHS 6–7",
+        "heading": "React",
+        "body": "Learned to think in components.",
+        "tags": ["React", "Hooks"]
+      },
+      {
+        "month": "MONTH 8",
+        "heading": "Managing state",
+        "body": "Bigger apps need real structure.",
+        "tags": ["State management", "shadcn/ui"]
+      },
+      {
+        "month": "MONTH 9",
+        "heading": "Full stack, for real",
+        "body": "Next.js, and getting hands-on with Prisma.",
+        "tags": ["Next.js", "Prisma"]
+      }
+    ]
+  },
+  "Projects": {
+    "eyebrow": "SELECTED WORK",
+    "heading": "Projects",
+    "add": "Add project",
+    "edit": "Edit",
+    "delete": "Delete",
+    "empty": "No projects yet — check back soon.",
+    "viewLive": "Live",
+    "viewRepo": "Code",
+    "viewProject": "View project →",
+    "liveSite": "Live site ↗",
+    "github": "GitHub ↗",
+    "noLinks": "No links added yet.",
+    "close": "Close",
+    "back": "← Back to projects",
+    "status": {
+      "FINISHED": "Finished",
+      "IN_PROGRESS": "In progress",
+      "HALF_DONE": "Half-done"
+    }
+  },
+  "Contact": {
+    "eyebrow": "CONTACT",
+    "heading": "Let's build something.",
+    "lede": "Open to frontend roles and freelance work. Send a message and I'll reply.",
+    "links": [
+      { "label": "Email", "value": "you@email.com" },
+      { "label": "GitHub", "value": "@username" },
+      { "label": "Telegram", "value": "@username" },
+      { "label": "LinkedIn", "value": "/in/username" }
+    ],
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "What are you building?",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thanks — your message is on its way.",
+    "error": "Something went wrong. Please try again.",
+    "rateLimited": "Too many messages. Please wait a moment and try again."
+  },
+  "Footer": {
+    "copyright": "© {year} Abdulloh Homidov",
+    "stack": "Next.js · Three.js · Prisma · PostgreSQL"
+  },
+  "Admin": {
+    "eyebrow": "OWNER ONLY",
+    "heading": "Sign in",
+    "lede": "Enter the owner password to manage projects.",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter the owner password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "signOut": "Sign out",
+    "wrongPassword": "Incorrect password.",
+    "error": "Something went wrong. Please try again.",
+    "signedInHeading": "You're signed in",
+    "signedInBody": "Owner controls are now visible across the site. Add, edit, and delete projects inline on the home page.",
+    "backToSite": "Back to site"
+  },
+  "ProjectDialog": {
+    "addTrigger": "+ Add project",
+    "ownerBadge": "🔒 OWNER",
+    "ownerOnly": "🔒 OWNER ONLY",
+    "addTitle": "Add a project",
+    "editTitle": "Edit project",
+    "note": "Validated by the same Zod schema the API uses.",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Weather app",
+    "statusLabel": "Status",
+    "descriptionLabel": "Short description",
+    "descriptionPlaceholder": "What it does and the problem it solves.",
+    "longDescLabel": "Long description",
+    "longDescHint": "shown in the detail view",
+    "longDescPlaceholder": "Your approach, the tricky parts, what you learned.",
+    "techStackLabel": "Tech stack",
+    "techStackHint": "comma separated",
+    "techStackPlaceholder": "Next.js, Tailwind, Prisma",
+    "liveUrlLabel": "Live URL",
+    "liveUrlPlaceholder": "https://myapp.vercel.app",
+    "repoUrlLabel": "Repo URL",
+    "repoUrlPlaceholder": "https://github.com/you/repo",
+    "orderLabel": "Order",
+    "addSubmit": "Add project",
+    "editSubmit": "Save changes",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "fixFields": "Fix the highlighted fields",
+    "deleteConfirmTitle": "Delete this project?",
+    "deleteConfirmBody": "\"{title}\" will be removed permanently. This can't be undone.",
+    "deleteAction": "Delete",
+    "deleting": "Deleting…",
+    "keepIt": "Keep it"
+  },
+  "Toasts": {
+    "projectAdded": "Project added",
+    "projectUpdated": "Project updated",
+    "projectDeleted": "Project deleted",
+    "actionFailed": "Something went wrong. Please try again."
+  },
+  "NotFound": {
+    "code": "404",
+    "heading": "Page not found",
+    "body": "The page you're after doesn't exist — or it moved.",
+    "home": "Back to home"
+  },
+  "Error": {
+    "heading": "Something broke on our end.",
+    "body": "An unexpected error occurred. You can retry.",
+    "retry": "Try again"
+  },
+  "Validation": {
+    "titleShort": "Title is too short",
+    "sentence": "Add at least a sentence",
+    "techStack": "Add at least one technology",
+    "url": "Must be a valid URL",
+    "nameShort": "Name is too short",
+    "email": "Must be a valid email"
+  }
+}

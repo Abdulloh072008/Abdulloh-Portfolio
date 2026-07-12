@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio — Preview v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0A0B0F;--surface:#14161C;--raised:#1B1E26;--border:#262A35;
+  --indigo:#7C9CFF;--mint:#4FE3C1;--amber:#F2A65A;--rose:#FF8FA3;--violet:#B98CFF;
+  --text:#EDEEF3;--muted:#868C9C;--err:#FF7A7A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--void);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{cursor:pointer;font-family:inherit}
+a,button,input,textarea,select,.card,[role=button]{cursor:pointer}
+input,textarea,select{cursor:text}
+.mono{font-family:'JetBrains Mono',monospace}
+.disp{font-family:'Space Grotesk',sans-serif}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:6px}
+
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:2;
+ background:radial-gradient(circle,rgba(124,156,255,.055),transparent 68%);transform:translate(-50%,-50%);}
+@media(max-width:900px){#glow{display:none}}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.content{position:relative;z-index:3}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:20px 6vw;background:rgba(10,11,15,.55);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.35s}
+nav.sc{border-bottom-color:var(--border);background:rgba(10,11,15,.9);padding:14px 6vw}
+.logo{font-size:14px}.logo span{color:var(--indigo)}
+.nl{display:flex;gap:26px;align-items:center}
+.nl a{font-size:13px;color:var(--muted);transition:color .2s;position:relative}
+.nl a:hover,.nl a.on{color:var(--text)}
+.nl a::after{content:'';position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--indigo);transition:width .3s}
+.nl a.on::after,.nl a:hover::after{width:100%}
+.lang{font-size:11px;color:var(--muted);border:1px solid var(--border);padding:5px 11px;border-radius:20px;transition:.2s;background:none}
+.lang:hover{border-color:var(--indigo)}.lang b{color:var(--indigo);font-weight:500}
+@media(max-width:820px){.nl a{display:none}}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;position:relative}
+.eb{font-size:11px;letter-spacing:.15em;color:var(--indigo);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.eb::before{content:'';width:26px;height:1px;background:currentColor}
+h1{font-size:clamp(42px,7.4vw,88px);line-height:1;font-weight:600;letter-spacing:-.025em;margin-bottom:26px;max-width:14ch}
+h1 .accent{color:var(--indigo)}
+.w{display:inline-block;overflow:hidden;vertical-align:top}
+.w i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up .95s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes up{to{transform:translateY(0)}}
+.sub{font-size:16px;color:var(--muted);max-width:450px;line-height:1.75;margin-bottom:34px;opacity:0;animation:fade .8s .85s forwards}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade .8s 1s forwards}
+@keyframes fade{to{opacity:1}}
+.btn{padding:13px 26px;border-radius:8px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:.25s;border:none}
+.b1{background:var(--indigo);color:var(--void)}
+.b1:hover{transform:translateY(-2px);box-shadow:0 12px 32px -10px rgba(124,156,255,.55)}
+.b2{border:1px solid var(--border);background:transparent;color:var(--text)}
+.b2:hover{border-color:var(--indigo);color:var(--indigo)}
+.b3{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;font-size:12px;border-radius:7px}
+.b3:hover{border-color:var(--err);color:var(--err)}
+.b4{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;font-size:12px;border-radius:7px}
+.b4:hover{border-color:var(--indigo);color:var(--indigo)}
+
+/* scroll cue + mini 3D loader */
+.cue{position:absolute;bottom:30px;left:6vw;display:flex;align-items:center;gap:14px;opacity:0;animation:fade 1s 1.4s forwards}
+.cue small{font-size:10.5px;color:var(--muted);letter-spacing:.14em}
+#cube{width:34px;height:34px}
+
+.mq{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;overflow:hidden;background:rgba(20,22,28,.75);backdrop-filter:blur(8px)}
+.tr{display:flex;gap:40px;width:max-content;animation:sc 30s linear infinite}
+@keyframes sc{to{transform:translateX(-50%)}}
+.tr span{font-size:12px;color:var(--muted);white-space:nowrap}
+.tr b{font-weight:400}
+
+section.pad{padding:120px 6vw;background:var(--void);position:relative}
+.sh{margin-bottom:52px}
+.sh h2{font-size:clamp(30px,4.6vw,48px);font-weight:600;letter-spacing:-.02em}
+.sh p.lede{color:var(--muted);margin-top:14px;max-width:52ch;line-height:1.7;font-size:15px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+.ag{display:grid;grid-template-columns:1.3fr 1fr;gap:70px}
+@media(max-width:860px){.ag{grid-template-columns:1fr;gap:36px}}
+.ag p{color:var(--muted);line-height:1.9;font-size:15px;margin-bottom:18px}
+.stats{display:flex;flex-direction:column;gap:24px}
+.st{border-left:2px solid;padding-left:18px}
+.st b{display:block;font-family:'Space Grotesk';font-size:34px;font-weight:600;line-height:1}
+.st small{font-size:10.5px;color:var(--muted);letter-spacing:.1em;margin-top:6px;display:block}
+
+/* ---- LEARNING TIMELINE (multi-colour) ---- */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;
+ background:linear-gradient(180deg,var(--indigo),var(--mint),var(--amber),var(--violet),var(--rose))}
+.step{position:relative;padding-bottom:34px}
+.step:last-child{padding-bottom:0}
+.step::before{content:'';position:absolute;left:-30px;top:5px;width:12px;height:12px;border-radius:50%;
+ background:var(--void);border:2px solid var(--c);box-shadow:0 0 0 4px rgba(10,11,15,1),0 0 16px -2px var(--c)}
+.step .m{font-size:10.5px;letter-spacing:.1em;color:var(--c);margin-bottom:6px}
+.step h4{font-family:'Space Grotesk';font-size:17px;font-weight:600;margin-bottom:7px}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:11px}
+.step .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:10.5px;font-family:'JetBrains Mono';padding:3px 9px;border-radius:20px;
+ color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);
+ background:color-mix(in srgb,var(--c) 9%,transparent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px;display:flex;flex-direction:column;transition:border-color .3s,background .3s,box-shadow .3s;position:relative;overflow:hidden;will-change:transform}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(124,156,255,.09),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{border-color:var(--indigo);background:var(--raised);box-shadow:0 18px 50px -22px #000}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.card h3{font-family:'Space Grotesk';font-size:20px;font-weight:600;transition:color .25s}
+.card:hover h3{color:var(--indigo)}
+.ix{font-size:10.5px;color:var(--muted);margin-bottom:3px}
+.pill{font-size:9px;padding:4px 9px;border-radius:20px;white-space:nowrap;letter-spacing:.07em;text-transform:uppercase;font-family:'JetBrains Mono'}
+.pd{background:rgba(79,227,193,.1);color:var(--mint);border:1px solid rgba(79,227,193,.3)}
+.pp{background:rgba(124,156,255,.1);color:var(--indigo);border:1px solid rgba(124,156,255,.3)}
+.ph{background:rgba(242,166,90,.1);color:var(--amber);border:1px solid rgba(242,166,90,.3)}
+.card p.d{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:18px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.chip{font-size:10.5px;color:var(--muted);border:1px solid var(--border);padding:4px 9px;border-radius:6px;font-family:'JetBrains Mono'}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vw{font-size:13px;color:var(--indigo);display:inline-flex;align-items:center;gap:7px;font-weight:500;transition:gap .25s;background:none;border:none}
+.card:hover .vw{gap:13px}
+.adminbtns{display:flex;gap:7px;opacity:0;transition:opacity .25s}
+.card:hover .adminbtns{opacity:1}
+
+/* ---- JOURNEY: two columns, sticky left ---- */
+.jg{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:72px;align-items:start}
+@media(max-width:940px){.jg{grid-template-columns:1fr;gap:44px}}
+.jside{position:sticky;top:110px;display:flex;flex-direction:column;gap:30px}
+@media(max-width:940px){.jside{position:static}}
+.jside .lede{margin-top:14px;font-size:14.5px}
+
+.portrait{margin:0}
+.pframe{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);
+ aspect-ratio:4/5;background:linear-gradient(150deg,var(--raised),var(--void));
+ display:flex;align-items:center;justify-content:center;transition:border-color .35s}
+.portrait:hover .pframe{border-color:var(--indigo)}
+.pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .5s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.portrait:hover .pframe img{filter:grayscale(0) contrast(1) brightness(1);transform:scale(1.03)}
+.pframe.noimg img{display:none}
+.pframe .initials{display:none;font-size:52px;font-weight:500;color:var(--border);letter-spacing:.06em}
+.pframe.noimg .initials{display:block}
+.pglow{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(160deg,rgba(124,156,255,.16),transparent 42%,rgba(79,227,193,.10));
+ mix-blend-mode:screen;opacity:.85;transition:opacity .4s}
+.portrait:hover .pglow{opacity:.35}
+.portrait figcaption{font-size:10.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.portrait figcaption b{color:var(--indigo);font-weight:400}
+
+.now{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:20px}
+.nowhd{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.12em;color:var(--rose);margin-bottom:10px}
+.nowhd .dot{width:6px;height:6px;border-radius:50%;background:var(--rose);animation:blip 1.8s infinite}
+@keyframes blip{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,143,163,.5)}50%{opacity:.6;box-shadow:0 0 0 5px rgba(255,143,163,0)}}
+.now p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:13px}
+.now .tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ---- owner bar + CRUD dialog ---- */
+.ownerbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ownerbar.off #addbtn{display:none}
+.lock{font-size:10.5px;font-family:'JetBrains Mono';color:var(--mint);border:1px solid rgba(79,227,193,.3);background:rgba(79,227,193,.08);padding:6px 12px;border-radius:20px}
+.ownerbar.off .lock{color:var(--muted);border-color:var(--border);background:transparent}
+.dnote{font-size:12.5px;color:var(--muted);margin:10px 0 24px;line-height:1.6}
+.fld label em{font-style:normal;opacity:.55;text-transform:none;letter-spacing:0}
+.bdel{background:var(--err);color:#1a0808}
+.bdel:hover{background:#ff9494}
+#dlg,#del{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:24px}
+#dlg.open,#del.open{display:flex}
+#dlg .bd,#del .bd{position:absolute;inset:0;background:rgba(6,7,10,.84);backdrop-filter:blur(8px);opacity:0;animation:fade .3s forwards}
+#dlg .pn,#del .pn{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-width:640px;width:100%;padding:40px;opacity:0;transform:translateY(24px) scale(.97);animation:pop .42s cubic-bezier(.16,1,.3,1) .04s forwards;max-height:88vh;overflow-y:auto}
+#del .pn.sm{max-width:400px;padding:34px}
+#dlg h2,#del h2{font-family:'Space Grotesk';font-size:26px;font-weight:600;margin-top:14px}
+#dlg .x{position:absolute;top:18px;right:20px;font-size:19px;color:var(--muted);background:none;border:none;transition:.25s}
+#dlg .x:hover{color:var(--text);transform:rotate(90deg)}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.frm{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:11px;letter-spacing:.06em;color:var(--muted);font-family:'JetBrains Mono'}
+.fld input,.fld textarea,.fld select{background:var(--void);border:1px solid var(--border);border-radius:8px;padding:11px 13px;color:var(--text);font-size:13.5px;font-family:'Inter';transition:border-color .2s}
+.fld textarea{min-height:78px;resize:vertical}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--indigo)}
+.fld.bad input,.fld.bad textarea,.fld.bad select{border-color:var(--err)}
+.err{font-size:11px;color:var(--err);min-height:14px}
+.frm .acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+.toast{position:fixed;bottom:26px;right:26px;z-index:200;background:var(--raised);border:1px solid var(--border);border-left:3px solid var(--mint);padding:14px 20px;border-radius:10px;font-size:13px;transform:translateY(80px);opacity:0;transition:.4s cubic-bezier(.16,1,.3,1)}
+.toast.show{transform:none;opacity:1}
+.empty{border:1px dashed var(--border);border-radius:14px;padding:46px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ---- CONTACT FORM ---- */
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+@media(max-width:860px){.cg{grid-template-columns:1fr;gap:38px}}
+.cg h2{font-size:clamp(28px,3.8vw,42px);font-weight:600;margin-bottom:14px;letter-spacing:-.02em}
+.cg .lede{color:var(--muted);font-size:15px;line-height:1.75;margin-bottom:30px}
+.lk{display:flex;flex-direction:column;gap:2px}
+.lk a{font-size:13.5px;color:var(--muted);transition:.25s;padding:11px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.lk a:hover{color:var(--indigo);padding-left:8px}
+.lk a span{font-family:'JetBrains Mono';font-size:11px;opacity:.55}
+.cform{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:32px;display:flex;flex-direction:column;gap:16px}
+
+footer{padding:40px 6vw;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--void)}
+footer span{font-size:11.5px;color:var(--muted)}
+
+#mo{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+#mo.open{display:flex}
+#mo .bd{position:absolute;inset:0;background:rgba(6,7,10,.84);backdrop-filter:blur(8px);opacity:0;animation:fade .35s forwards}
+#mo .pn{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-width:640px;width:100%;padding:42px;opacity:0;transform:translateY(26px) scale(.97);animation:pop .45s cubic-bezier(.16,1,.3,1) .05s forwards;max-height:86vh;overflow-y:auto}
+@keyframes pop{to{opacity:1;transform:none}}
+#mo h2{font-family:'Space Grotesk';font-size:29px;font-weight:600;margin:10px 0 14px}
+#mo .bod{color:var(--muted);line-height:1.85;font-size:14.5px;margin-bottom:24px}
+#mo .x{position:absolute;top:18px;right:20px;font-size:19px;color:var(--muted);background:none;border:none;transition:.25s}
+#mo .x:hover{color:var(--text);transform:rotate(90deg)}
+#mo .acts{display:flex;gap:12px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--border)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.w i{transform:none}.sub,.ctas,.cue{opacity:1}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<canvas id="bg"></canvas>
+
+<div class="content">
+<nav id="nav">
+  <div class="logo mono">[<span>YOUR_NAME</span>]</div>
+  <div class="nl">
+    <a href="#about" data-s>About</a><a href="#journey" data-s>Journey</a>
+    <a href="#projects" data-s>Projects</a><a href="#contact" data-s>Contact</a>
+  </div>
+  <button class="lang mono"><b>EN</b> / RU</button>
+</nav>
+
+<header class="hero">
+  <div class="eb mono">FRONTEND DEVELOPER</div>
+  <h1 class="disp" id="h1"></h1>
+  <p class="sub">Placeholder bio — two sentences on what you build, the stack you reach for, and the work you want next.</p>
+  <div class="ctas">
+    <a href="#projects" data-s class="btn b1">View projects →</a>
+    <a href="#contact" data-s class="btn b2">Get in touch</a>
+  </div>
+  <div class="cue"><canvas id="cube"></canvas><small class="mono">SCROLL</small></div>
+</header>
+
+<div class="mq"><div class="tr mono" id="tr"></div></div>
+
+<section class="pad" id="about">
+  <div class="sh rv"><div class="eb mono">01 — ABOUT</div><h2 class="disp">Who I am</h2></div>
+  <div class="ag">
+    <div class="rv">
+      <p>Placeholder paragraph — replace with your real story: how you got into frontend, what you care about when building interfaces, and what you're working on now.</p>
+      <p>A second paragraph for depth: the tools you actually reach for, how you approach a new project, and what you're learning next.</p>
+    </div>
+    <div class="stats rv">
+      <div class="st" style="border-color:var(--indigo)"><b class="disp" data-c="9">0</b><small class="mono">MONTHS LEARNING</small></div>
+      <div class="st" style="border-color:var(--mint)"><b class="disp" data-c="6">0</b><small class="mono">PROJECTS BUILT</small></div>
+      <div class="st" style="border-color:var(--amber)"><b class="disp">EN / RU</b><small class="mono">LANGUAGES</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="journey">
+  <div class="jg">
+    <aside class="jside">
+      <div class="rv">
+        <div class="eb mono">02 — THE LAST 9 MONTHS</div>
+        <h2 class="disp">What I've learned</h2>
+        <p class="lede">Placeholder — replace each step with what you actually picked up, in the order you picked it up. The colours mark the phases.</p>
+      </div>
+
+      <figure class="portrait rv">
+        <div class="pframe">
+          <img id="me" alt="Portrait" src="me.jpg" onerror="this.closest('.pframe').classList.add('noimg')">
+          <div class="mono initials">AB</div>
+          <div class="pglow"></div>
+        </div>
+        <figcaption class="mono">Drop your photo in as <b>/me.jpg</b> — or leave it and the initials stay.</figcaption>
+      </figure>
+
+      <div class="now rv">
+        <div class="nowhd mono"><span class="dot"></span>CURRENTLY LEARNING</div>
+        <p>Placeholder — what you're working through right now.</p>
+        <div class="tags">
+          <span class="tag" style="--c:var(--rose)">Prisma</span>
+          <span class="tag" style="--c:var(--rose)">PostgreSQL</span>
+          <span class="tag" style="--c:var(--rose)">Zod</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="pad" id="projects">
+  <div class="sh rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+    <div><div class="eb mono">03 — SELECTED WORK</div><h2 class="disp">Projects</h2></div>
+    <div class="ownerbar" id="ownerbar">
+      <button class="btn b1" id="addbtn">+ Add project</button>
+      <button class="lock mono" id="ownertoggle" title="Demo switch — not in the real build">🔒 OWNER MODE: ON</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No projects yet. Add one above.</div>
+</section>
+
+<section class="pad" id="contact">
+  <div class="cg">
+    <div class="rv">
+      <div class="eb mono">04 — CONTACT</div>
+      <h2 class="disp">Let's build something.</h2>
+      <p class="lede">Open to frontend roles and freelance work. Send a message and I'll reply.</p>
+      <div class="lk mono">
+        <a href="#">Email <span>you@email.com</span></a>
+        <a href="#">GitHub <span>@username</span></a>
+        <a href="#">Telegram <span>@username</span></a>
+        <a href="#">LinkedIn <span>/in/username</span></a>
+      </div>
+    </div>
+    <form class="cform rv" id="cf" novalidate>
+      <div class="fld"><label>NAME</label><input name="name" placeholder="Your name"><span class="err"></span></div>
+      <div class="fld"><label>EMAIL</label><input name="email" placeholder="you@example.com"><span class="err"></span></div>
+      <div class="fld"><label>MESSAGE</label><textarea name="message" placeholder="What are you building?" style="min-height:120px"></textarea><span class="err"></span></div>
+      <button type="submit" class="btn b1" style="align-self:flex-start">Send message →</button>
+    </form>
+  </div>
+</section>
+
+<footer><span class="mono">© 2026 [Your Name]</span><span class="mono">Next.js · Three.js · Prisma · PostgreSQL</span></footer>
+</div>
+
+<div id="mo"><div class="bd" data-close></div><div class="pn" id="pn"></div></div>
+
+<!-- OWNER-ONLY CRUD DIALOG -->
+<div id="dlg"><div class="bd" data-dclose></div>
+  <div class="pn">
+    <button class="x" data-dclose>✕</button>
+    <span class="lock mono">🔒 OWNER ONLY</span>
+    <h2 class="disp" id="dtitle">Add a project</h2>
+    <p class="dnote">Validated by the same Zod schema the API uses.</p>
+    <form class="frm" id="pf" novalidate>
+      <div class="fld"><label for="f-title">TITLE</label><input id="f-title" name="title" placeholder="Weather app"><span class="err"></span></div>
+      <div class="fld"><label for="f-status">STATUS</label>
+        <select id="f-status" name="status"><option value="pd">Finished</option><option value="pp">In progress</option><option value="ph">Half-done</option></select>
+        <span class="err"></span></div>
+      <div class="fld full"><label for="f-desc">SHORT DESCRIPTION</label><textarea id="f-desc" name="description" placeholder="What it does and the problem it solves."></textarea><span class="err"></span></div>
+      <div class="fld full"><label for="f-long">LONG DESCRIPTION <em>shown in the detail view</em></label><textarea id="f-long" name="longDesc" placeholder="Your approach, the tricky parts, what you learned."></textarea><span class="err"></span></div>
+      <div class="fld full"><label for="f-tech">TECH STACK <em>comma separated</em></label><input id="f-tech" name="techStack" placeholder="Next.js, Tailwind, Prisma"><span class="err"></span></div>
+      <div class="fld"><label for="f-live">LIVE URL</label><input id="f-live" name="liveUrl" placeholder="https://myapp.vercel.app"><span class="err"></span></div>
+      <div class="fld"><label for="f-repo">REPO URL</label><input id="f-repo" name="repoUrl" placeholder="https://github.com/you/repo"><span class="err"></span></div>
+      <div class="acts">
+        <button type="submit" class="btn b1" id="sb">Add project</button>
+        <button type="button" class="btn b2" data-dclose>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div id="del"><div class="bd" data-xclose></div>
+  <div class="pn sm">
+    <h2 class="disp" style="font-size:22px">Delete this project?</h2>
+    <p class="dnote" id="delname"></p>
+    <div class="acts" style="border:none;padding-top:22px">
+      <button class="btn bdel" id="delyes">Delete</button>
+      <button class="btn b2" data-xclose>Keep it</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s);
+
+/* hero words */
+$('#h1').innerHTML='I build interfaces that feel right.'.split(' ').map((w,i)=>
+ `<span class="w"><i class="${w==='interfaces'?'accent':''}" style="animation-delay:${.15+i*.07}s">${w}</i></span>`).join(' ');
+
+/* marquee — coloured */
+const CY=['var(--indigo)','var(--mint)','var(--amber)','var(--violet)','var(--rose)'];
+const sk=['React','Next.js','TypeScript','Tailwind','Three.js','Zod','Prisma','PostgreSQL','shadcn/ui','Git'];
+const tr=$('#tr');
+[...sk,...sk].forEach((s,i)=>{const e=document.createElement('span');
+ e.innerHTML=`<b style="color:${CY[i%5]}">//</b> ${s}`;tr.appendChild(e)});
+
+/* ---- learning timeline (placeholder, multi-colour) ---- */
+const STEPS=[
+ {m:'MONTH 1–2',c:'var(--indigo)',h:'Foundations',p:'Placeholder — the basics you started with.',t:['HTML','CSS','JavaScript']},
+ {m:'MONTH 3–4',c:'var(--mint)',h:'React',p:'Placeholder — components, state, and thinking in UI.',t:['React','Hooks','Vite']},
+ {m:'MONTH 5–6',c:'var(--amber)',h:'Real projects',p:'Placeholder — the first things you actually shipped.',t:['Tailwind','APIs','Git']},
+ {m:'MONTH 7–8',c:'var(--violet)',h:'Next.js',p:'Placeholder — routing, rendering, and the App Router.',t:['Next.js','TypeScript','SSR']},
+ {m:'MONTH 9',c:'var(--rose)',h:'Full stack',p:'Placeholder — databases, validation, and shipping the whole thing.',t:['Prisma','PostgreSQL','Zod']},
+];
+$('#tl').innerHTML=STEPS.map((s,i)=>`
+ <div class="step rv" style="--c:${s.c};transition-delay:${i*70}ms">
+  <div class="m mono">${s.m}</div>
+  <h4>${s.h}</h4><p>${s.p}</p>
+  <div class="tags">${s.t.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+ </div>`).join('');
+
+/* ---- CRUD (local) ---- */
+const LBL={pd:'Finished',pp:'In progress',ph:'Half-done'};
+let P=[
+ {id:1,title:'Project One',description:'Placeholder description of the problem this solves.',longDesc:'Longer writeup shown in the detail modal — your approach, the tricky parts, what you learned.',status:'pd',techStack:['Next.js','Tailwind','Prisma'],liveUrl:'',repoUrl:''},
+ {id:2,title:'Project Two',description:'Placeholder description of the problem this solves.',longDesc:'Longer writeup shown in the detail modal.',status:'pp',techStack:['React','Zod','Node'],liveUrl:'',repoUrl:''},
+];
+let nid=3,editing=null;
+let isOwner=true;   // demo only — the real build reads a signed cookie server-side
+
+/* validation — the single schema, mirrors the Zod one */
+const schema={
+ title:v=>!v?.trim()?'Title is required':v.trim().length<2?'Title is too short':'',
+ description:v=>!v?.trim()?'Description is required':v.trim().length<10?'Add at least a sentence':'',
+ longDesc:()=>'',
+ status:v=>!v?'Pick a status':'',
+ techStack:v=>!v?.trim()?'Add at least one technology':'',
+ liveUrl:v=>!v?.trim()?'':/^https?:\/\/.+\..+/.test(v.trim())?'':'Must be a valid URL',
+ repoUrl:v=>!v?.trim()?'':/^https?:\/\/.+\..+/.test(v.trim())?'':'Must be a valid URL',
+};
+function validate(form,rules){
+ let ok=true;
+ for(const [name,rule] of Object.entries(rules)){
+  const el=form.elements[name];if(!el)continue;
+  const msg=rule(el.value);
+  const fld=el.closest('.fld');
+  fld.classList.toggle('bad',!!msg);
+  fld.querySelector('.err').textContent=msg;
+  if(msg)ok=false;
+ }
+ return ok;
+}
+
+const grid=$('#grid'),empty=$('#empty');
+function render(){
+ empty.style.display=P.length?'none':'block';
+ grid.innerHTML=P.map((p,i)=>`
+  <article class="card rv in" data-id="${p.id}">
+   <div class="ct">
+    <div><div class="ix mono">${String(i+1).padStart(2,'0')}</div><h3>${p.title}</h3></div>
+    <span class="pill ${p.status} mono">${LBL[p.status]}</span>
+   </div>
+   <p class="d">${p.description}</p>
+   <div class="chips">${p.techStack.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+   <div class="cardfoot">
+    <button class="vw" data-view="${p.id}">View project →</button>
+    ${isOwner?`<div class="adminbtns">
+     <button class="b4" data-edit="${p.id}">Edit</button>
+     <button class="b3" data-del="${p.id}">Delete</button>
+    </div>`:''}
+   </div>
+  </article>`).join('');
+ grid.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+   const r=c.getBoundingClientRect();
+   c.style.setProperty('--mx',(e.clientX-r.left)+'px');
+   c.style.setProperty('--my',(e.clientY-r.top)+'px');
+   if(RM)return;
+   c.style.transform=`perspective(900px) rotateX(${((e.clientY-r.top)/r.height-.5)*-4}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*4}deg) translateY(-4px)`;
+  });
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+ });
+}
+render();
+
+const toast=$('#toast');
+let tt;
+function say(msg,color='var(--mint)'){
+ toast.textContent=msg;toast.style.borderLeftColor=color;
+ toast.classList.add('show');clearTimeout(tt);
+ tt=setTimeout(()=>toast.classList.remove('show'),2600);
+}
+
+const pf=$('#pf'),sb=$('#sb'),dlg=$('#dlg'),del=$('#del');
+function clearErrs(f){f.querySelectorAll('.fld').forEach(x=>{x.classList.remove('bad');x.querySelector('.err').textContent=''})}
+function openDlg(p){
+ editing=p?p.id:null;
+ $('#dtitle').textContent=p?'Edit project':'Add a project';
+ sb.textContent=p?'Save changes':'Add project';
+ pf.reset();clearErrs(pf);
+ if(p){const f=pf.elements;
+  f.title.value=p.title;f.description.value=p.description;f.longDesc.value=p.longDesc;
+  f.status.value=p.status;f.techStack.value=p.techStack.join(', ');
+  f.liveUrl.value=p.liveUrl;f.repoUrl.value=p.repoUrl;
+ }
+ dlg.classList.add('open');document.body.style.overflow='hidden';
+ setTimeout(()=>pf.elements.title.focus(),120);
+}
+function closeDlg(){dlg.classList.remove('open');document.body.style.overflow='';editing=null}
+$('#addbtn').addEventListener('click',()=>openDlg(null));
+
+pf.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!validate(pf,schema)){say('Fix the highlighted fields','var(--err)');return}
+ const f=pf.elements;
+ const data={
+  title:f.title.value.trim(),description:f.description.value.trim(),
+  longDesc:f.longDesc.value.trim()||'No detailed writeup yet.',status:f.status.value,
+  techStack:f.techStack.value.split(',').map(s=>s.trim()).filter(Boolean),
+  liveUrl:f.liveUrl.value.trim(),repoUrl:f.repoUrl.value.trim(),
+ };
+ if(editing){P=P.map(p=>p.id===editing?{...p,...data}:p);say('Project updated')}
+ else{P.push({id:nid++,...data});say('Project added')}
+ closeDlg();render();
+});
+
+/* delete confirm */
+let pendingDel=null;
+function askDelete(p){
+ pendingDel=p.id;
+ $('#delname').textContent=`"${p.title}" will be removed permanently. This can't be undone.`;
+ del.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeDel(){del.classList.remove('open');document.body.style.overflow='';pendingDel=null}
+$('#delyes').addEventListener('click',()=>{
+ P=P.filter(x=>x.id!==pendingDel);closeDel();render();say('Project deleted','var(--amber)');
+});
+
+/* owner-mode switch — demo only; the real build reads a signed cookie server-side */
+const ob=$('#ownerbar'),ot=$('#ownertoggle');
+ot.addEventListener('click',()=>{
+ isOwner=!isOwner;
+ ob.classList.toggle('off',!isOwner);
+ ot.textContent=isOwner?'🔒 OWNER MODE: ON':'👁 VIEWING AS PUBLIC';
+ render();
+ say(isOwner?'Owner controls shown':'This is what visitors see','var(--indigo)');
+});
+
+/* contact form */
+const cf=$('#cf');
+cf.addEventListener('submit',e=>{
+ e.preventDefault();
+ const rules={
+  name:v=>!v?.trim()?'Name is required':'',
+  email:v=>!v?.trim()?'Email is required':/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'':'Enter a valid email',
+  message:v=>!v?.trim()?'Message is required':v.trim().length<10?'Say a little more':'',
+ };
+ if(!validate(cf,rules)){say('Fix the highlighted fields','var(--err)');return}
+ say('Message sent — demo only, no backend yet');
+ cf.reset();
+});
+
+/* delegated actions */
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-view]'),ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+ if(v){
+  const p=P.find(x=>x.id==v.dataset.view);
+  $('#pn').innerHTML=`<button class="x" data-close>✕</button>
+   <span class="pill ${p.status} mono">${LBL[p.status]}</span>
+   <h2 class="disp">${p.title}</h2>
+   <div class="chips">${p.techStack.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+   <div class="bod">${p.longDesc}</div>
+   <div class="acts">
+    ${p.liveUrl?`<a class="btn b1" href="${p.liveUrl}" target="_blank" rel="noopener">Live site ↗</a>`:''}
+    ${p.repoUrl?`<a class="btn b2" href="${p.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>`:''}
+    ${!p.liveUrl&&!p.repoUrl?'<span class="mono" style="font-size:12px;color:var(--muted)">No links added yet.</span>':''}
+   </div>`;
+  $('#mo').classList.add('open');document.body.style.overflow='hidden';
+ }
+ if(ed) openDlg(P.find(x=>x.id==ed.dataset.edit));
+ if(dl) askDelete(P.find(x=>x.id==dl.dataset.del));
+ if(e.target.closest('[data-close]')){$('#mo').classList.remove('open');document.body.style.overflow=''}
+ if(e.target.closest('[data-dclose]')) closeDlg();
+ if(e.target.closest('[data-xclose]')) closeDel();
+});
+addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(del.classList.contains('open'))return closeDel();
+ if(dlg.classList.contains('open'))return closeDlg();
+ $('#mo').classList.remove('open');document.body.style.overflow='';
+});
+
+/* reveals + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;
+ e.target.classList.add('in');
+ e.target.querySelectorAll?.('[data-c]').forEach(n=>{
+  if(n.dataset.done)return;n.dataset.done=1;
+  const end=+n.dataset.c;let v=0;
+  const s=setInterval(()=>{v++;n.textContent=v+(v>=end?'+':'');if(v>=end)clearInterval(s)},800/end);
+ });
+}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* anchors */
+document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',e=>{
+ e.preventDefault();
+ document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:RM?'auto':'smooth'});
+}));
+
+/* cursor glow */
+const glow=$('#glow');let gx=0,gy=0,tx=0,ty=0;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+(function gl(){gx+=(tx-gx)*.09;gy+=(ty-gy)*.09;glow.style.left=gx+'px';glow.style.top=gy+'px';requestAnimationFrame(gl)})();
+
+/* nav */
+const nav=$('#nav'),secs=[...document.querySelectorAll('section[id]')],nls=[...document.querySelectorAll('.nl a')];
+
+/* ---------- mini 3D cube next to SCROLL ---------- */
+(function(){
+ const c=$('#cube');
+ const sc=new THREE.Scene();
+ const cm=new THREE.PerspectiveCamera(40,1,.1,20);cm.position.z=3.4;
+ const r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(34,34,false);
+ const g=new THREE.BoxGeometry(1.35,1.35,1.35);
+ const cube=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x7c9cff}));
+ sc.add(cube);
+ (function a(){requestAnimationFrame(a);
+  if(!RM){cube.rotation.x+=.008;cube.rotation.y+=.011}
+  r.render(sc,cm)})();
+})();
+
+/* ---------- background scene ---------- */
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,120);cam.position.z=8;
+const rnd=new THREE.WebGLRenderer({canvas:$('#bg'),alpha:true,antialias:true});
+rnd.setPixelRatio(Math.min(devicePixelRatio,2));rnd.setSize(innerWidth,innerHeight);
+scene.add(new THREE.AmbientLight(0xffffff,.4));
+const L1=new THREE.PointLight(0x7c9cff,2.8,30);L1.position.set(4,3,6);scene.add(L1);
+const L2=new THREE.PointLight(0x4fe3c1,1.7,30);L2.position.set(-5,-2,3);scene.add(L2);
+const grp=new THREE.Group();scene.add(grp);
+const COLS=[0x7c9cff,0x4fe3c1,0xF2A65A,0xB98CFF,0xFF8FA3];
+const panels=[];
+for(let i=0;i<12;i++){
+ const w=1.2+Math.random()*1.2,h=.75+Math.random()*.65;
+ const g=new THREE.PlaneGeometry(w,h);
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x1b1e26,transparent:true,opacity:.3,roughness:.2,metalness:.18,side:THREE.DoubleSide}));
+ m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:COLS[i%5],transparent:true,opacity:.7})));
+ const sx=(Math.random()-.5)*7,sy=(Math.random()-.5)*4.6,sz=(Math.random()-.5)*3.5;
+ const col=i%4,row=Math.floor(i/4);
+ m.position.set(sx,sy,sz);
+ m.rotation.set((Math.random()-.5)*.8,(Math.random()-.5)*.8,(Math.random()-.5)*.5);
+ m.userData={sx,sy,sz,gx:(col-1.5)*2.5,gy:(1-row)*1.9,gz:-1.5,sp:.3+Math.random()*.5,off:Math.random()*6.28,
+  sr:{x:m.rotation.x,y:m.rotation.y,z:m.rotation.z}};
+ grp.add(m);panels.push(m);
+}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let mx=0,my=0,tS=0,sS=0;
+addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2});
+addEventListener('scroll',()=>{
+ const max=document.body.scrollHeight-innerHeight;
+ tS=max>0?scrollY/max:0;
+ nav.classList.toggle('sc',scrollY>40);
+ let c='';secs.forEach(s=>{if(scrollY>=s.offsetTop-240)c=s.id});
+ nls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));
+},{passive:true});
+const ck=new THREE.Clock();
+(function tick(){
+ requestAnimationFrame(tick);
+ const t=ck.getElapsedTime();sS+=(tS-sS)*.055;
+ if(!RM){
+  const asm=ease(Math.min(sS/.32,1));
+  const out=Math.max(0,(sS-.42)/.58);
+  panels.forEach(p=>{
+   const u=p.userData,fy=Math.sin(t*u.sp+u.off)*.14*(1-asm);
+   p.position.x=u.sx+(u.gx-u.sx)*asm;
+   p.position.y=u.sy+(u.gy-u.sy)*asm+fy;
+   p.position.z=u.sz+(u.gz-u.sz)*asm-out*15;
+   p.rotation.x=u.sr.x*(1-asm);p.rotation.y=u.sr.y*(1-asm);
+   p.rotation.z=u.sr.z*(1-asm)+t*.0004;
+   const fade=Math.max(0,1-out*1.2);
+   p.material.opacity=.3*fade*(1-asm*.25);
+   p.children[0].material.opacity=(.7+asm*.3)*fade;
+  });
+  grp.rotation.y+=(mx*.3*(1-asm*.7)-grp.rotation.y)*.04;
+  grp.rotation.x+=(-my*.18*(1-asm*.7)-grp.rotation.x)*.04;
+  cam.position.z=8+sS*2;
+ }
+ rnd.render(scene,cam);
+})();
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rnd.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>

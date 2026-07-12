@@ -1,0 +1,37 @@
+// Blueprint only — the data lives on Neon (see .env → DATABASE_URL). TZ §6.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String // card text
+  longDesc    String? // modal text
+  status      Status   @default(IN_PROGRESS)
+  techStack   String[]
+  liveUrl     String?
+  repoUrl     String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  body      String
+  createdAt DateTime @default(now())
+}
+
+enum Status {
+  FINISHED
+  IN_PROGRESS
+  HALF_DONE
+}
